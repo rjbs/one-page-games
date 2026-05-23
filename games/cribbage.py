@@ -333,6 +333,8 @@ def build(path):
 
 
 if __name__ == "__main__":
-    out = "Cribbage_Rules_Summary.pdf"
+    import os
+    os.makedirs("out", exist_ok=True)
+    out = "out/Cribbage_Rules_Summary.pdf"
     build(out)
     print(f"Wrote {out}")

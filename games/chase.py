@@ -356,6 +356,8 @@ def build(path):
 
 
 if __name__ == "__main__":
-    out = "Chase_TSR_Rules_Summary.pdf"
+    import os
+    os.makedirs("out", exist_ok=True)
+    out = "out/Chase_TSR_Rules_Summary.pdf"
     build(out)
     print(f"Wrote {out}")
