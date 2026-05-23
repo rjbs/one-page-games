@@ -6,31 +6,35 @@ small diagrams next to the rules they illustrate.
 
 Currently included:
 
-| Game        | Players | Source                                          |
-|-------------|---------|-------------------------------------------------|
-| Chase       | 2       | `make_chase_pdf.py`                             |
-| Push Fight  | 2       | `make_pushfight_pdf.py`                         |
-| Cribbage    | 2–4     | `make_cribbage_pdf.py`                          |
+| Game        | Players | Source                |
+|-------------|---------|-----------------------|
+| Chase       | 2       | `games/chase.py`      |
+| Push Fight  | 2       | `games/pushfight.py`  |
+| Cribbage    | 2–4     | `games/cribbage.py`   |
 
 ## Building
 
+Run from the project root:
+
 ```sh
 pip install -r requirements.txt
-python make_chase_pdf.py        # → /mnt/user-data/outputs/Chase_TSR_Rules_Summary.pdf
-python make_pushfight_pdf.py    # → Push_Fight_Rules_Summary.pdf
-python make_cribbage_pdf.py     # → Cribbage_Rules_Summary.pdf
+python -m games.chase       # → out/Chase_TSR_Rules_Summary.pdf
+python -m games.pushfight   # → out/Push_Fight_Rules_Summary.pdf
+python -m games.cribbage    # → out/Cribbage_Rules_Summary.pdf
 ```
 
-The output path is the last line of each script — change it to wherever you
-want the PDF to land.
+Each script's `__main__` block creates `out/` if needed and writes its PDF
+there. Change the path in the `__main__` block if you want the PDF to land
+somewhere else.
 
 ## How it's structured
 
 ```
-gamerules.py            shared module: layout, palette, header/footer, text-flow helpers
-make_chase_pdf.py       game-specific: dice/hex drawing, Chase content
-make_pushfight_pdf.py   game-specific: piece/board drawing, Push Fight content
-make_cribbage_pdf.py    game-specific: card/board drawing, Cribbage content
+gamerules.py        shared module: layout, palette, header/footer, text-flow helpers
+games/chase.py      game-specific: dice/hex drawing, Chase content
+games/pushfight.py  game-specific: piece/board drawing, Push Fight content
+games/cribbage.py   game-specific: card/board drawing, Cribbage content
+out/                generated PDFs (gitignored)
 ```
 
 `gamerules.py` owns everything that's the same across games:
@@ -59,9 +63,9 @@ keywords like rules terms, `<i>...</i>` for italics, `<font color='...'>...
 
 ## Adding a new game
 
-1. Copy one of the existing scripts as a starting point — Chase is probably
-   the simplest, Cribbage the most feature-rich (score tables, multi-section
-   right column, board diagram spanning full width).
+1. Copy one of the existing scripts in `games/` as a starting point — Chase
+   is probably the simplest, Cribbage the most feature-rich (score tables,
+   multi-section right column, board diagram spanning full width).
 2. Replace the title bar text, decorative helpers, and decor-callback
    functions to match the new game's vibe.
 3. Write a `build(path)` function that opens a canvas, calls
