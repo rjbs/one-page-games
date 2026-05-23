@@ -34,9 +34,9 @@ def draw_card(c, cx, cy, w, h, rank, suit, suit_color=INK, body=CARD_BG):
     c.roundRect(cx - w/2, cy - h/2, w, h, 2, fill=1, stroke=1)
     c.setFillColor(suit_color)
     c.setFont("Helvetica-Bold", h * 0.42)
-    c.drawString(cx - w/2 + 1.5, cy + h/2 - h*0.42 - 1, rank)
+    c.drawString(cx - w/2 + 1.5, cy + h/2 - h*0.42, rank)
     c.setFont("Helvetica-Bold", h * 0.38)
-    c.drawCentredString(cx + w*0.18, cy - h/2 + 2, suit)
+    c.drawCentredString(cx + w*0.18, cy - h/2 + 4, suit)
 
 
 def draw_crib_board(c, x0, y0, w, h):
