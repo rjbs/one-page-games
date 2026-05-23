@@ -31,10 +31,11 @@ PAGE_W, PAGE_H = letter   # 612 × 792 points
 
 # ---------- Color palette ----------
 # Pairs: a vivid accent + a pale tint used as the section-header background.
-BG          = HexColor("#FFF8E7")   # page background (cream)
+BG          = HexColor("#FFFFFF")   # stark white, for printing
 INK         = HexColor("#1B1B2F")   # text / dark UI
 GREY        = HexColor("#5A5A6E")
 LIGHT_GREY  = HexColor("#E5E5EC")
+CREAM       = HexColor("#FFF8E7")
 
 RED         = HexColor("#E63946")
 LIGHT_RED   = HexColor("#FCE4E6")

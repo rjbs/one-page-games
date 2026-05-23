@@ -10,7 +10,7 @@ from reportlab.pdfgen import canvas
 
 from gamerules import (
     PAGE_W, PAGE_H,
-    BG, INK, GREY,
+    BG, INK, CREAM, GREY,
     RED, LIGHT_RED, BLUE, LIGHT_BLUE, GOLD, LIGHT_GOLD,
     TEAL, LIGHT_TEAL, PURPLE, LIGHT_PURPLE, ORANGE, LIGHT_ORANGE,
     section_header, flow_text, flow_bullets, flow_numbered,
@@ -147,8 +147,8 @@ def build(path):
                  body_color=RED, pip_color=white, border_color=INK, border_w=0.8)
     c.setFillColor(GREY)
     c.setFont("Helvetica-Oblique", 7.5)
-    c.drawCentredString(left_x + col_w/2, setup_y - 14, "Starting row — pips total 25")
-    y = setup_y - 26
+    c.drawCentredString(left_x + col_w/2, setup_y - 18, "Starting row — pips total 25")
+    y = setup_y - 22
 
     # ----- ON YOUR TURN -----
     section_header(c, left_x, y - H, col_w, H, TEAL, LIGHT_TEAL, "ON YOUR TURN")
@@ -279,7 +279,7 @@ def build(path):
              border_color=INK, border_w=0.8)
     c.setFillColor(INK)
     c.setFont("Helvetica-Bold", 12)
-    c.drawString(bx + 64, by - 3, "→")
+    c.drawString(bx + 59, by - 3, "→")
     draw_die(c, bx + 82, by, 16, 3, body_color=RED, pip_color=white,
              border_color=INK, border_w=0.8)
     draw_die(c, bx + 104, by, 16, 5, body_color=RED, pip_color=white,
@@ -317,7 +317,7 @@ def build(path):
     for ang in [0, 60, 120, 180, 240, 300]:
         nx = chx + (hr * math.sqrt(3)) * math.cos(math.radians(ang + 30))
         ny = chy + (hr * math.sqrt(3)) * math.sin(math.radians(ang + 30))
-        draw_hex(c, nx, ny, hr, fill=BG, stroke=GREY, line_w=0.8)
+        draw_hex(c, nx, ny, hr, fill=CREAM, stroke=GREY, line_w=0.8)
     draw_hex(c, chx, chy, hr, fill=GOLD, stroke=INK, line_w=1.5)
     c.setFillColor(INK)
     c.setFont("Helvetica-Bold", 11)
@@ -325,8 +325,8 @@ def build(path):
     c.setFillColor(GREY)
     c.setFont("Helvetica-Oblique", 7)
     cluster_bottom = chy - (hr * math.sqrt(3)) - hr/2
-    c.drawCentredString(chx, cluster_bottom - 4, "Chamber: split a die into two")
-    y = cluster_bottom - 14
+    c.drawCentredString(chx, cluster_bottom - 14, "Chamber: split a die into two")
+    y = cluster_bottom - 24
 
     # ----- WINNING -----
     section_header(c, right_x, y - H, col_w, H, PURPLE, LIGHT_PURPLE, "WINNING")
