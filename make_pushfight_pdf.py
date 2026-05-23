@@ -402,13 +402,13 @@ def build(path):
     c.drawCentredString(board_x + 4.5 * board_cell, board_y + board_h + 4, "rail")
     c.drawCentredString(board_x + 3.5 * board_cell, board_y - 18, "rail")
 
-    draw_footer(c, left_text="PUSH FIGHT®  •  © Brett Picotte")
+    draw_footer(c, left_text="PUSH FIGHT®  •  Brett Picotte")
 
     c.showPage()
     c.save()
 
 
 if __name__ == "__main__":
-    out = "/mnt/user-data/outputs/Push_Fight_Rules_Summary.pdf"
+    out = "Push_Fight_Rules_Summary.pdf"
     build(out)
     print(f"Wrote {out}")

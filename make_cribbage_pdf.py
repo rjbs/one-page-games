@@ -333,6 +333,6 @@ def build(path):
 
 
 if __name__ == "__main__":
-    out = "/mnt/user-data/outputs/Cribbage_Rules_Summary.pdf"
+    out = "Cribbage_Rules_Summary.pdf"
     build(out)
     print(f"Wrote {out}")
